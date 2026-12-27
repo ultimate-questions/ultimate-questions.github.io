@@ -64,9 +64,8 @@ function renderCredits(sessions) {
 }
 
 async function loadCommunity() {
-  // Prefer the project page on this organization. During a repository move
-  // the original Pages URL may still hold the latest successful build.
-  const endpoints = ['/research/', 'https://ardalan.github.io/ultimate-questions/'];
+  // The signed export stays at the same URL when the repository moves.
+  const endpoints = [dashboard, '/research/'];
   for (const url of endpoints) {
     try {
       const response = await fetch(url, {
