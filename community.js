@@ -41,8 +41,10 @@ function renderCredits(sessions) {
   const groups = new Map();
   for (const session of sessions) {
     if (!session.by || !session.id) continue;
-    if (!groups.has(session.by)) groups.set(session.by, []);
-    groups.get(session.by).push(session);
+    // The research ledger keeps its original contributor IDs.
+    const handle = session.by === 'founder' ? 'ardalan' : session.by;
+    if (!groups.has(handle)) groups.set(handle, []);
+    groups.get(handle).push(session);
   }
   return [...groups.keys()].sort((a, b) => a.localeCompare(b, 'en')).map(handle => {
     const entries = groups.get(handle);
@@ -54,7 +56,11 @@ function renderCredits(sessions) {
       link.href = dashboard + '#sessions/' + encodeURIComponent(session.id);
       const date = element('time', session.date + ' · ' + session.id.split('-').pop());
       date.dateTime = session.date;
-      link.append(date, element('span', session.found || 'Open the session record'));
+      const finding = session.found || 'Open the session record';
+      // Only this excerpt uses the old handle in prose.
+      const excerpt = session.id === '20261219-6dd6d1'
+        ? finding.replace("the founder's", "ardalan's") : finding;
+      link.append(date, element('span', excerpt));
       row.append(link);
       list.append(row);
     }
