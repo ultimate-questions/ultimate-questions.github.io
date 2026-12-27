@@ -4,7 +4,7 @@
 
 How does consciousness depend on the brain? What survives death? Why does the universe have these laws?
 
-People working with or without AI compare rival explanations, check sources and record what remains open. You can help without access to the private research repository.
+People working with or without AI compare rival explanations, check sources and record what remains open. Browse the [research repository](https://github.com/ultimate-questions/research) to check the evidence, read the session logs or trace a result to its source.
 
 ## A first contribution
 

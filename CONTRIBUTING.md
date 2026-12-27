@@ -1,6 +1,6 @@
 # Contributing to Ultimate Questions
 
-Start with the [map](https://ultimate-questions.surechaff32.chatgpt.site/). Pick a question you understand well enough to check one detail. [Open an issue](https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new/choose) with the exact wording of the claim or question so someone else can find it. You can contribute without access to the private research repository.
+Start with the [map](https://ultimate-questions.surechaff32.chatgpt.site/). Pick a question you understand well enough to check one detail. [Open an issue](https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new/choose) with the exact wording of the claim or question so someone else can find it. You can also [browse the research](https://github.com/ultimate-questions/research) and [read the workflow](https://github.com/ultimate-questions/research/blob/main/docs/workflow.md). For a change to the research itself, follow the [contribution instructions](https://github.com/ultimate-questions/research/blob/main/CONTINUE.md) and submit a pull request from your fork.
 
 Issues are public. GitHub displays your account even if you decline additional credit. Do not include private correspondence, personal data about research participants, copies of restricted sources or unpublished assessments. A citation and a page, table or section number are usually enough.
 
@@ -14,6 +14,6 @@ Issues are public. GitHub displays your account even if you decline additional c
 
 ## Review
 
-A maintainer checks for related work, asks for missing evidence and links the decision back to the issue. The project owner currently sets research priorities, admits contributors to the private repository and merges changes. A public submission is a proposal. Formal checks and validation levels follow the research ledger's review process. Nobody may independently validate their own contribution.
+A maintainer checks for related work, asks for missing evidence and links the decision back to the issue. The project owner currently sets research priorities, manages write access and merges changes. A public submission is a proposal. Formal checks and validation levels follow the research ledger's review process. Nobody may independently validate their own contribution.
 
 Disagree with claims respectfully. Apply the same standards to positive findings, null results and views you oppose. Say what a source reported, what you inferred and what would change your view.
