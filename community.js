@@ -64,21 +64,29 @@ function renderCredits(sessions) {
 }
 
 async function loadCommunity() {
-  // GitHub Pages permits cross-origin reads. Parse only the embedded JSON,
-  // never the surrounding markup or scripts. Keep the links if the format changes.
-  const response = await fetch('https://ardalan.github.io/ultimate-questions/', {
-    credentials: 'omit', referrerPolicy: 'no-referrer',
-  });
-  if (!response.ok) return;
-  const match = (await response.text()).match(/^const data = (\{.*\});$/m);
-  if (!match) return;
-  const snapshot = JSON.parse(match[1]);
-  const topics = renderTopics(snapshot);
-  const credits = renderCredits(snapshot.sessions);
-  if (topics.length) document.querySelector('#topics').replaceChildren(...topics);
-  if (credits.length) document.querySelector('#credits').replaceChildren(...credits);
+  // Prefer the project page on this organization. During a repository move
+  // the original Pages URL may still hold the latest successful build.
+  const endpoints = ['/research/', 'https://ardalan.github.io/ultimate-questions/'];
+  for (const url of endpoints) {
+    try {
+      const response = await fetch(url, {
+        credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok) continue;
+      // Read only the embedded data, never execute the fetched HTML.
+      const match = (await response.text()).match(/^const data = (\{.*\});$/m);
+      if (!match) continue;
+      const snapshot = JSON.parse(match[1]);
+      const topics = renderTopics(snapshot);
+      const credits = renderCredits(snapshot.sessions);
+      if (topics.length) document.querySelector('#topics').replaceChildren(...topics);
+      if (credits.length) document.querySelector('#credits').replaceChildren(...credits);
+      return;
+    } catch {
+      // Try the next source. Direct links remain usable if both fail.
+    }
+  }
 }
 
-loadCommunity().catch(() => {
-  // Direct links remain usable if the live summary is unavailable.
-});
+loadCommunity();
