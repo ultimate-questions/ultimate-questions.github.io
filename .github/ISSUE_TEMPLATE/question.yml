@@ -1,0 +1,33 @@
+name: Propose a question
+description: Identify an open question and a way to test rival explanations.
+body:
+- type: markdown
+  attributes:
+    value: This issue is public and displays your GitHub account. Omit personal data and private material. See [credit
+      and review](https://github.com/ultimate-questions/ultimate-questions.github.io/blob/main/CONTRIBUTING.md).
+- type: textarea
+  id: question
+  attributes:
+    label: What is your question?
+    description: Connect it to an existing branch of the research map if possible.
+  validations:
+    required: true
+- type: textarea
+  id: alternatives
+  attributes:
+    label: What are the rival answers?
+    description: Describe at least two possibilities as fairly as you can.
+  validations:
+    required: true
+- type: textarea
+  id: test
+  attributes:
+    label: What would distinguish them?
+    description: Give one observation, argument or test. If no test is known, explain why.
+  validations:
+    required: true
+- type: input
+  id: credit
+  attributes:
+    label: Preferred credit line (optional)
+    description: We will use your GitHub handle by default. You may request no additional public credit.

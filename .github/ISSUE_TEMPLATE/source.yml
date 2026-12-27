@@ -1,0 +1,33 @@
+name: Check a source
+description: Compare one published claim with the source it cites.
+body:
+- type: markdown
+  attributes:
+    value: This issue is public and displays your GitHub account. Omit personal data and private material. See [credit
+      and review](https://github.com/ultimate-questions/ultimate-questions.github.io/blob/main/CONTRIBUTING.md).
+- type: textarea
+  id: claim
+  attributes:
+    label: Which claim are you checking?
+    description: Include the dashboard topic and exact wording.
+  validations:
+    required: true
+- type: textarea
+  id: citation
+  attributes:
+    label: Where can someone check it?
+    description: Give the source, page or table, and a public link or DOI if available.
+  validations:
+    required: true
+- type: textarea
+  id: finding
+  attributes:
+    label: What did you find?
+    description: State what the source supports, contradicts or leaves unresolved.
+  validations:
+    required: true
+- type: input
+  id: credit
+  attributes:
+    label: Preferred credit line (optional)
+    description: We will use your GitHub handle by default. You may request no additional public credit.

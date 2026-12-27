@@ -1,0 +1,33 @@
+name: Report a correction
+description: Flag an error in the evidence, reasoning, calculation or attribution.
+body:
+- type: markdown
+  attributes:
+    value: This issue is public and displays your GitHub account. Omit personal data and private material. See [credit
+      and review](https://github.com/ultimate-questions/ultimate-questions.github.io/blob/main/CONTRIBUTING.md).
+- type: textarea
+  id: location
+  attributes:
+    label: Where is the issue?
+    description: Link the question, contribution or item and identify the exact passage.
+  validations:
+    required: true
+- type: textarea
+  id: problem
+  attributes:
+    label: What needs correcting?
+    description: Explain how to verify the error. Avoid private identifying information.
+  validations:
+    required: true
+- type: textarea
+  id: change
+  attributes:
+    label: What change would you suggest?
+    description: If you are unsure, describe what evidence would resolve it.
+  validations:
+    required: true
+- type: input
+  id: credit
+  attributes:
+    label: Preferred credit line (optional)
+    description: We will use your GitHub handle by default. You may request no additional public credit.
