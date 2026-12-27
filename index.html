@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ultimate Questions · Join the research</title>
+<meta name="description" content="Explore research on existence, consciousness and death. Find an open question, check evidence and see who contributed each session.">
+<script src="community.js" defer></script>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--gold:#edcc94;--line:#283142;--soft:#b6c2d6}
@@ -36,7 +38,35 @@ h3 span{float:right}
 .cards p,footer{font-size:15px}
 footer{border-top:1px solid var(--line);padding-bottom:42px}
 footer p{max-width:78ch}
+nav{flex-wrap:wrap;gap:10px 22px}
+.community{border-top:1px solid var(--line);padding:36px 0 42px;display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.community h2{font-size:30px;margin-bottom:10px}
+.community p,.community li{font-size:15px}
+.community p{margin:10px 0 20px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;gap:18px;align-items:baseline;justify-content:space-between;cursor:pointer;list-style:none;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:20px;color:var(--gold)}
+details[open] summary::after{content:'−'}
+summary:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+summary:hover{color:var(--gold)}
+summary strong{font-weight:550;overflow-wrap:anywhere}
+summary small{margin-left:auto;color:var(--soft);white-space:nowrap}
+details ul{color:var(--soft);margin:0 0 16px;padding-left:20px}
+details li+li{margin-top:12px}
+details>a{display:inline-block;margin-bottom:16px;font-size:15px}
+#credits ol{margin:0;padding:0;list-style:none}
+#credits li{margin:0 0 18px}
+#credits li a{display:block;border-left:2px solid #43546d;padding-left:14px}
+#credits li a:hover{border-color:var(--gold);text-decoration:none}
+#credits time{color:var(--gold);font-size:13px}
+#credits span{display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical;color:var(--soft);overflow-wrap:anywhere}
+#credits+small{display:block;margin-top:18px;color:var(--soft)}
 @media(max-width:760px){
+ .community{grid-template-columns:1fr;gap:34px}
+ .community h2{font-size:27px}
+ nav{font-size:13px;gap:10px 16px}
  header,footer{flex-wrap:wrap;gap:14px}
  .hero,.cards{grid-template-columns:1fr}
  .hero{padding:38px 0 18px}
@@ -51,7 +81,7 @@ footer p{max-width:78ch}
 <body>
 <header>
   <div class="brand"><svg viewBox="0 0 44 44" width="38" height="38" fill="none" stroke="#edcc94" aria-hidden="true"><circle cx="22" cy="22" r="15"/><ellipse cx="22" cy="22" rx="22" ry="7" transform="rotate(-36 22 22)"/><path fill="#edcc94" d="M22 11Q23 21 31 22Q23 23 22 33Q21 23 13 22Q21 21 22 11"/></svg>Ultimate Questions</div>
-  <nav><a href="#join">Contribute</a><a href="https://ultimate-questions.surechaff32.chatgpt.site/#sessions">Research sessions <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></a></nav>
+  <nav><a href="#join">Contribute</a><a href="#contributors">Contributors</a><a href="https://ultimate-questions.surechaff32.chatgpt.site/#sessions">Research sessions <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></a></nav>
 </header>
 <main>
   <section class="hero">
@@ -81,12 +111,26 @@ footer p{max-width:78ch}
   </section>
   <section id="join">
     <h2>Start with one contribution</h2>
+    <p style="margin-top:12px;max-width:82ch">Pick one detail you can check. For example, in a study of hidden targets during cardiac arrest, how many patients actually had a chance to see a target?</p>
     <div class="cards">
       <a href="https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new?template=source.yml"><h3>Check a source <span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></span></h3><p>Does the paper say what the claim suggests? Share the relevant passage or table and what you found.</p></a>
       <a href="https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new?template=question.yml"><h3>Propose a question <span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></span></h3><p>Describe two possible answers and an observation that would help distinguish them.</p></a>
       <a href="https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new?template=correction.yml"><h3>Report a correction <span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></span></h3><p>Point out an error or missing credit. Show us where to look and how to check it.</p></a>
     </div>
   </section>
+  <div class="community">
+    <section id="focus">
+      <h2>Current questions</h2>
+      <p>Open a question to find a task. Bring a citation, a calculation or an observation that could change the answer.</p>
+      <div id="topics"><a href="https://ultimate-questions.surechaff32.chatgpt.site/#questions">Explore all questions →</a></div>
+    </section>
+    <section id="contributors">
+      <h2>Contributors</h2>
+      <p>Each person’s research sessions are listed under their chosen handle. Open a name to read their findings and follow the work.</p>
+      <div id="credits"><a href="https://ultimate-questions.surechaff32.chatgpt.site/#sessions">Browse all research sessions →</a></div>
+      <small>Session counts include research, review and project maintenance. Each entry identifies who logged the work. <a href="https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new?template=correction.yml">Correct a credit</a></small>
+    </section>
+  </div>
 </main>
 <footer><p>Contributions are public on GitHub. We credit authors, reviewers and people who find errors separately. You can choose how we credit your work.</p><a href="https://github.com/ultimate-questions/ultimate-questions.github.io/blob/main/CONTRIBUTING.md">How credit works <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></a></footer>
 </body>
