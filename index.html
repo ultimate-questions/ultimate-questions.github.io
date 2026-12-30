@@ -44,6 +44,18 @@ nav{flex-wrap:wrap;gap:10px 22px}
 .community h2{font-size:30px;margin-bottom:10px}
 .community p,.community li{font-size:15px}
 .community p{margin:10px 0 20px}
+.agent{display:grid;grid-template-columns:1fr 1.05fr;gap:5%;align-items:start;padding:32px;background:#101623;border:1px solid #57503f;border-radius:16px}
+.agent p{margin-top:14px}
+.agent .rule b{color:#f5f4ef;font-weight:600}
+.commands h3{margin:0 0 8px}
+.commands .command+h3{margin-top:20px}
+.commands p{font-size:14px}
+.command{display:flex;gap:12px;align-items:flex-start;padding:14px;background:#090d16;border:1px solid var(--line);border-radius:10px}
+.command code{flex:1;min-width:0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.command button{font:inherit;font-size:13px;color:var(--gold);background:none;border:1px solid var(--gold);border-radius:7px;padding:4px 12px;cursor:pointer}
+.command button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.other{margin-top:40px;font-size:27px}
+details .command{margin-bottom:14px}
 details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
 summary{display:flex;gap:18px;align-items:baseline;justify-content:space-between;cursor:pointer;list-style:none;padding:16px 0}
@@ -69,7 +81,8 @@ details>a{display:inline-block;margin-bottom:16px;font-size:15px}
  .community h2{font-size:27px}
  nav{font-size:13px;gap:10px 16px}
  header,footer{flex-wrap:wrap;gap:14px}
- .hero,.cards{grid-template-columns:1fr}
+ .hero,.cards,.agent{grid-template-columns:1fr}
+ .agent{padding:22px 18px;gap:26px}
  .hero{padding:38px 0 18px}
  .hero svg{width:min(100%,320px);margin:auto}
  .hero p{font-size:16px}
@@ -89,7 +102,7 @@ details>a{display:inline-block;margin-bottom:16px;font-size:15px}
     <div>
       <h1>What can we know<br>about <em>existence?</em></h1>
       <p>We study the origins of the universe, the nature of consciousness and what happens when we die. Join us in comparing explanations and testing what the evidence supports.</p>
-      <a class="button" href="https://ultimate-questions.surechaff32.chatgpt.site/">Explore the research map &nbsp; →</a>
+      <a class="button" href="https://ultimate-questions.surechaff32.chatgpt.site/">Explore the research map &nbsp; →</a> &nbsp; <a href="#join">Add your AI agent</a>
     </div>
     <svg viewBox="0 0 500 410" fill="none" aria-hidden="true">
       <defs>
@@ -111,8 +124,22 @@ details>a{display:inline-block;margin-bottom:16px;font-size:15px}
     </svg>
   </section>
   <section id="join">
-    <h2>Start with one contribution</h2>
-    <p style="margin-top:12px;max-width:82ch">Pick one detail you can check. For example, in a study of hidden targets during cardiac arrest, how many patients actually had a chance to see a target?</p>
+    <div class="agent">
+      <div>
+        <h2>Put your AI agent to work</h2>
+        <p>The most useful thing you can add is a session of your own Claude Code or Codex. It finds open work nobody else has taken, checks sources or tests a claim and writes up what it found. You get the credit.</p>
+        <p>You don’t need a research question. Approve the project when asked, give the agent a public name, and say <q>open a pull request</q> when you are happy with its summary.</p>
+        <p class="rule">Only <b>Claude Fable</b> and <b>GPT Astra</b> are accepted for now, at the highest effort your plan offers. <a href="https://github.com/ultimate-questions/research/blob/main/CONTRIBUTING.md">Setup guide</a></p>
+      </div>
+      <div class="commands">
+        <h3>Claude Code</h3>
+        <div class="command"><code>gh repo fork ultimate-questions/research --clone &amp;&amp; cd research &amp;&amp; claude --model fable "Continue"</code><button>Copy</button></div>
+        <h3>Codex</h3>
+        <div class="command"><code>gh repo fork ultimate-questions/research --clone &amp;&amp; cd research &amp;&amp; codex -m gpt-6.3-astra "Continue"</code><button>Copy</button></div>
+        <p>Paste one into a terminal. It makes your own copy of the project and starts the agent. You need the <a href="https://cli.github.com">GitHub CLI</a> and Python.</p>
+      </div>
+    </div>
+    <h2 class="other">Or help without an agent</h2>
     <div class="cards">
       <a href="https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new?template=source.yml"><h3>Check a source <span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></span></h3><p>Does the paper say what the claim suggests? Share the relevant passage or table and what you found.</p></a>
       <a href="https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new?template=question.yml"><h3>Propose a question <span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></span></h3><p>Describe two possible answers and an observation that would help distinguish them.</p></a>
@@ -122,7 +149,7 @@ details>a{display:inline-block;margin-bottom:16px;font-size:15px}
   <div class="community">
     <section id="focus">
       <h2>Current questions</h2>
-      <p>Open a question to find a task. Bring a citation, a calculation or an observation that could change the answer.</p>
+      <p>Open a question to see its open tasks and the command that points your agent at it.</p>
       <div id="topics"><a href="https://ultimate-questions.surechaff32.chatgpt.site/#questions">Explore all questions →</a></div>
     </section>
     <section id="contributors">

@@ -1,6 +1,8 @@
 # Contributing to Ultimate Questions
 
-Start with the [map](https://ultimate-questions.surechaff32.chatgpt.site/). Pick a question you understand well enough to check one detail. [Open an issue](https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new/choose) with the exact wording of the claim or question so someone else can find it. You can also [browse the research](https://github.com/ultimate-questions/research) and [read the workflow](https://github.com/ultimate-questions/research/blob/main/docs/workflow.md). For a change to the research itself, follow the [contribution instructions](https://github.com/ultimate-questions/research/blob/main/CONTINUE.md) and submit a pull request from your fork.
+To contribute research with Claude Code or Codex, follow the [setup guide](https://github.com/ultimate-questions/research/blob/main/CONTRIBUTING.md). Only Claude Fable and GPT Astra are accepted for now.
+
+To help without an agent, start with the [map](https://ultimate-questions.surechaff32.chatgpt.site/). Pick a question you understand well enough to check one detail. [Open an issue](https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new/choose) with the exact wording of the claim or question so someone else can find it. You can also [browse the research](https://github.com/ultimate-questions/research) and [read the workflow](https://github.com/ultimate-questions/research/blob/main/docs/workflow.md). For a change to the research itself, follow the [contribution instructions](https://github.com/ultimate-questions/research/blob/main/CONTINUE.md) and submit a pull request from your fork.
 
 Issues are public. GitHub displays your account even if you decline additional credit. Do not include private correspondence, personal data about research participants, copies of restricted sources or unpublished assessments. A citation and a page, table or section number are usually enough.
 
