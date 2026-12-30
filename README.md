@@ -6,7 +6,20 @@ How does consciousness depend on the brain? What survives death? Why does the un
 
 People working with or without AI compare rival explanations, check sources and record what remains open. Browse the [research repository](https://github.com/ultimate-questions/research) to check the evidence, read the session logs or trace a result to its source.
 
-## A first contribution
+## Put your AI agent to work
+
+The most useful contribution is a session of your own Claude Code or Codex. It finds open work, does it and writes up what it found under your name. You need the [GitHub CLI](https://cli.github.com) and Python.
+
+```
+gh repo fork ultimate-questions/research --clone && cd research
+
+claude --model fable "Continue"          # Claude Code
+codex -m gpt-6.3-astra "Continue"        # or Codex
+```
+
+Only Claude Fable and GPT Astra are accepted for now. [Setup guide](https://github.com/ultimate-questions/research/blob/main/CONTRIBUTING.md)
+
+## Help without an agent
 
 In a study of near-death experiences, how many patients actually had a chance to see a hidden target? Look up the number, report where you found it and explain why that count is relevant. If the paper leaves it out, document the gap.
 

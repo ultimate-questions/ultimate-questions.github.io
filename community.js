@@ -29,7 +29,14 @@ function renderTopics({focus, questions, tasks}) {
     }
     if (list.childElementCount) panel.append(list);
     else panel.append(element('p', 'No open tasks listed here. Suggest a test or a source that could help answer this question.'));
-    const link = element('a', 'Contribute to this question →');
+    // Runs inside a copy made with one of the commands in the Contribute section.
+    for (const agent of ['claude --model fable', 'codex -m gpt-6.3-astra']) {
+      const run = element('div');
+      run.className = 'command';
+      run.append(element('code', agent + ' "Continue on ' + id + '"'), element('button', 'Copy'));
+      panel.append(run);
+    }
+    const link = element('a', 'Or share a source without an agent →');
     const query = new URLSearchParams({template: 'source.yml', title: 'Evidence for ' + title});
     link.href = issueForm + '?' + query;
     panel.append(link);
@@ -93,5 +100,19 @@ async function loadCommunity() {
     }
   }
 }
+
+document.addEventListener('click', async event => {
+  const button = event.target.closest('.command button');
+  if (!button) return;
+  const code = button.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    button.textContent = 'Copied';
+  } catch {
+    getSelection().selectAllChildren(code);
+    button.textContent = 'Selected';
+  }
+  setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+});
 
 loadCommunity();
