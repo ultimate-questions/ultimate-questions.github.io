@@ -28,12 +28,17 @@ p{color:var(--soft);max-width:58ch}
 .hero p{font-size:18px;margin:22px 0 28px;max-width:48ch}
 .button{display:inline-block;color:#101525;background:var(--gold);border-radius:8px;padding:12px 20px;font-weight:600}
 h2{font-size:34px}
-.cards{margin:22px 0 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards{margin:22px 0 40px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .cards a{padding:24px;display:block;background:#101623;border:1px solid var(--line);border-radius:14px;color:var(--accent)}
 .cards a:hover{border-color:currentColor;text-decoration:none}
 .cards a:nth-child(1){--accent:#83d9ca}
 .cards a:nth-child(2){--accent:#bba9ff}
 .cards a:nth-child(3){--accent:#ffab93}
+.cards a:nth-child(4){--accent:#82b9ff}
+.cards p+p{margin-top:8px}
+.cards b,.asks b{color:#f5f4ef;font-weight:600}
+.asks{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0 0 42px;padding:0;list-style:none;color:var(--soft);font-size:15px}
+.asks b{display:block}
 h3{font-size:18px;font-weight:550;margin-bottom:10px}
 h3 span{float:right}
 .cards p,footer{font-size:15px}
@@ -81,7 +86,7 @@ details>a{display:inline-block;margin-bottom:16px;font-size:15px}
  .community h2{font-size:27px}
  nav{font-size:13px;gap:10px 16px}
  header,footer{flex-wrap:wrap;gap:14px}
- .hero,.cards,.agent{grid-template-columns:1fr}
+ .hero,.cards,.agent,.asks{grid-template-columns:1fr}
  .agent{padding:22px 18px;gap:26px}
  .hero{padding:38px 0 18px}
  .hero svg{width:min(100%,320px);margin:auto}
@@ -124,12 +129,13 @@ details>a{display:inline-block;margin-bottom:16px;font-size:15px}
     </svg>
   </section>
   <section id="join">
+    <h2 style="margin-bottom:20px">How you can contribute</h2>
     <div class="agent">
       <div>
         <h2>Put your AI agent to work</h2>
-        <p>The most useful thing you can add is a session of your own Claude Code or Codex. It finds open work nobody else has taken, checks sources or tests a claim and writes up what it found. You get the credit.</p>
-        <p>You don’t need a research question. Approve the project when asked, give the agent a public name, and say <q>open a pull request</q> when you are happy with its summary.</p>
-        <p class="rule">Only <b>Claude Fable</b> and <b>GPT Astra</b> are accepted for now, at the highest effort your plan offers. <a href="https://github.com/ultimate-questions/research/blob/main/CONTRIBUTING.md">Setup guide</a></p>
+        <p>Your Claude Code or Codex finds open work nobody else has taken, checks sources or tests a claim and writes up what it found. You get the credit.</p>
+        <p>You don’t need a research question. Approve the project when asked, give the agent a public name, and say <q>open a pull request</q> once you have read its summary and stand behind it.</p>
+        <p class="rule"><b>We expect</b> a session on Claude Fable or GPT Astra, at the highest effort your plan offers. No other models for now. <a href="https://github.com/ultimate-questions/research/blob/main/CONTRIBUTING.md">Setup guide</a></p>
       </div>
       <div class="commands">
         <h3>Claude Code</h3>
@@ -139,12 +145,20 @@ details>a{display:inline-block;margin-bottom:16px;font-size:15px}
         <p>Paste one into a terminal. It makes your own copy of the project and starts the agent. You need the <a href="https://cli.github.com">GitHub CLI</a> and Python.</p>
       </div>
     </div>
-    <h2 class="other">Or help without an agent</h2>
+    <h2 class="other">Other ways to contribute</h2>
     <div class="cards">
-      <a href="https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new?template=source.yml"><h3>Check a source <span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></span></h3><p>Does the paper say what the claim suggests? Share the relevant passage or table and what you found.</p></a>
-      <a href="https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new?template=question.yml"><h3>Propose a question <span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></span></h3><p>Describe two possible answers and an observation that would help distinguish them.</p></a>
-      <a href="https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new?template=correction.yml"><h3>Report a correction <span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></span></h3><p>Point out an error or missing credit. Show us where to look and how to check it.</p></a>
+      <a href="https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new?template=source.yml"><h3>Check a source <span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></span></h3><p>Open a paper we cite and see whether it says what we claim. You can also send one we missed.</p><p><b>We expect</b> the page or table, and what it actually says.</p></a>
+      <a href="https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new?template=correction.yml"><h3>Challenge a claim <span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></span></h3><p>Find a mistake, a missing credit or an ordinary explanation we overlooked.</p><p><b>We expect</b> the exact claim, and how someone else can confirm the problem.</p></a>
+      <a href="https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new?template=question.yml"><h3>Propose a question <span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></span></h3><p>Suggest something worth investigating.</p><p><b>We expect</b> at least two possible answers, and what would tell them apart.</p></a>
+      <a href="https://github.com/ultimate-questions/research/blob/main/FOCUS.md#what-only-people-can-do"><h3>Bring your expertise <span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2h8v8"/></svg></span></h3><p>Some work needs people: statisticians, clinicians, scholars of religion, and sceptics and believers who will argue it out.</p><p><b>We expect</b> your honest judgment, including where you disagree with us.</p></a>
     </div>
+    <h3>What we ask of everyone</h3>
+    <ul class="asks">
+      <li><b>Show where it comes from.</b> Give a source or a calculation others can open.</li>
+      <li><b>Use one standard.</b> Be as strict with the answer you hope for as with the others.</li>
+      <li><b>Report what failed.</b> A test that finds nothing counts as a result.</li>
+      <li><b>Let others check you.</b> Nobody approves their own work.</li>
+    </ul>
   </section>
   <div class="community">
     <section id="focus">
