@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/translate.py', '.github/workflows/map-translations.yml']
+    paths: ['map/questions.json', 'translations.js', 'tools/translate.py', '.github/workflows/map-translations.yml']
 
 permissions:
   contents: read

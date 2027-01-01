@@ -125,9 +125,9 @@ def translate(texts, language, directory):
             yield text, ' '.join(results[tuple(g)] for g in groups)
 
 
-def update(data, language, cache, model, generate=translate):
+def update(data, language, cache, model, generate=translate, curated=()):
     existing = json.loads(cache.read_text()) if cache.exists() else {}
-    current = dict.fromkeys(t for t in fields(data) if t and t.strip())
+    current = dict.fromkeys(t for t in fields(data) if t and t.strip() and t not in curated)
     result = {k: existing[k] for k in current if k in existing}
     missing = [k for k in current if k not in result]
     if missing:
@@ -147,4 +147,9 @@ if __name__ == '__main__':
     parser.add_argument('cache', type=Path)
     parser.add_argument('--model', type=Path, default=Path('.model'))
     args = parser.parse_args()
-    update(load_snapshot(), args.language, args.cache, args.model)
+    root = Path(__file__).resolve().parents[1]
+    titles = json.loads((root / 'map/questions.json').read_text())[args.language]
+    home = (root / 'translations.js').read_text()
+    home_titles = json.loads(home.split('const homepageTranslations = ', 1)[1].strip().rstrip(';'))
+    titles.update(home_titles[args.language]['questions'])
+    update(load_snapshot(), args.language, args.cache, args.model, curated=titles)
