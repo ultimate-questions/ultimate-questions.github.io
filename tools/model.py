@@ -9,7 +9,7 @@ import subprocess
 import time
 from urllib.request import Request, urlopen
 
-from tools.quality import LANGUAGES, glossary, valid
+from tools.quality import LANGUAGES, glossary, protect, restore, valid
 
 WEIGHTS = ('https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/'
            'e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf')
@@ -74,16 +74,20 @@ def prompt(language):
 
 def request_translation(text, language, retry=False):
     system = prompt(language)
+    mapping = {}
     if retry:
         system += (' Use the required glossary translations exactly. Keep every negation explicit.'
                    ' Verify all numbers and identifiers. Keep them verbatim, in the same order.')
+        text, mapping = protect(text)
+        if mapping:
+            system += ' Copy every placeholder like [[UQAA]] unchanged, exactly once and in order.'
     payload = dict(messages=[dict(role='system', content=system), dict(role='user', content=text)],
                    temperature=0, max_tokens=min(1800, 80 + len(text)), seed=23, cache_prompt=True)
     req = Request(ENDPOINT + '/v1/chat/completions', data=json.dumps(payload).encode(),
                   headers={'Content-Type': 'application/json'})
     with urlopen(req, timeout=900) as response:
         choice = json.load(response)['choices'][0]
-    return choice['message']['content'].strip() if choice['finish_reason'] == 'stop' else ''
+    return restore(choice['message']['content'].strip(), mapping) if choice['finish_reason'] == 'stop' else ''
 
 
 def segments(text, limit=900):

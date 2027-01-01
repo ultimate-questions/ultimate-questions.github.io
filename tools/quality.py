@@ -25,13 +25,43 @@ def anchors(text, language=None):
     normalized = ''.join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in text)
     normalized = normalized.translate(str.maketrans('−٫٪％', '-.%%'))
     normalized = re.sub(r'(?<=\d)\s+(?=%)', '', normalized)
+    normalized = re.sub(r'(?<=\d)\s*(?:percent|درصد|في المئة|por ciento|प्रतिशत)(?!\w)', '%',
+                        normalized, flags=re.I)
     # A Spanish decimal comma with one or two trailing digits cannot
     # represent a thousands separator. Reject ambiguous changes like 1,000.
     if language == 'es':
         normalized = re.sub(r'(?<=\d),(?=\d{1,2}(?!\d))', '.', normalized)
-    return re.findall(r'(?<![a-z0-9-])[a-z]-[a-z0-9]+(?:-[a-z0-9]+)+|'
+    return ANCHOR.findall(normalized)
+
+
+ANCHOR = re.compile(r'(?<![a-z0-9-])[a-z]-[a-z0-9]+(?:-[a-z0-9]+)+|'
                       r'(?<![a-z0-9-])(?:q|c|t|a|s|h|r)-[a-z0-9]+|https?://\S+|'
-                      r'[+\-]?\d+(?:[.,]\d+)*%?', normalized)
+                      r'[+\-]?\d+(?:[.,]\d+)*%?')
+MARKER = re.compile(r'\[\[UQ[A-Z]+\]\]')
+
+
+def protect(text):
+    """Replace numbers, IDs and URLs with unique markers on the second attempt."""
+    if MARKER.search(text):
+        return text, {}
+    mapping = {}
+
+    def marker(match):
+        i = len(mapping)
+        token = '[[UQ' + chr(65 + i // 26) + chr(65 + i % 26) + ']]'
+        mapping[token] = match[0]
+        return token
+
+    return ANCHOR.sub(marker, text), mapping
+
+
+def restore(text, mapping):
+    if not mapping:
+        return text
+    if MARKER.findall(text) != list(mapping):
+        return ''
+    return MARKER.sub(lambda m: mapping[m[0]], text)
+
 
 
 def valid(text, translation, language=None):

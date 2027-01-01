@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from tools.model import segments
-from tools.quality import LANGUAGES, valid
+from tools.quality import LANGUAGES, protect, restore, valid
 from tools.translate import VERSION, curated_titles, plan, read, update
 
 
@@ -86,6 +86,16 @@ class TranslationTests(unittest.TestCase):
         self.assertFalse(valid('20% of 10', '20 de 10'))
         self.assertFalse(valid('Testing', ''))
         self.assertFalse(valid('A difference of -3.4', 'Una diferencia de 3.4', 'es'))
+
+    def test_protected_retry(self):
+        source = 'See q-death for 23 people (14.5%).'
+        masked, mapping = protect(source)
+        self.assertEqual(restore(masked, mapping), source)
+        self.assertEqual(restore(masked.replace('[[UQAB]]', ''), mapping), '')
+        self.assertEqual(restore(masked.replace('[[UQAB]]', '[[UQAC]]'), mapping), '')
+        self.assertTrue(valid('14.5% of participants', '۱۴٫۵ درصد از افراد', 'fa'))
+        self.assertFalse(valid('14.5% of participants', '۱۴٫۶ درصد از افراد', 'fa'))
+        self.assertFalse(valid('14.5% of participants', '۱۴٫۵ نفر', 'fa'))
 
     def test_long_text(self):
         text = 'This is a sentence. ' * 120
