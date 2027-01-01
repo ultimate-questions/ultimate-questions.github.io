@@ -38,3 +38,11 @@ You can specify your preferred credit line on each form. We distinguish between 
 ## How the page stays current
 
 The community page reads the published dashboard's JSON snapshot when it loads. It groups sessions alphabetically by the public contributor handle and lists open tasks for the current focus questions. If the snapshot is unavailable, visitors can still open the dashboard directly and use all three issue forms.
+
+## Homepage languages
+
+The homepage supports English, Persian (Farsi), Arabic, Simplified Chinese, Hindi and Spanish. It follows the browser’s preferred languages until the visitor chooses a language. The choice stays in that browser when local storage is available.
+
+Edit English page text in `index.html` and English feed labels in `community.js`. The matching keys in `translations.js` hold the other languages. Markers such as `{a:Setup guide}` reuse the original link and change only its text. Keep the same inline elements in each translation.
+
+Research contributors do not need to edit the homepage. Each page load still reads the dashboard, with GitHub Pages as a backup. Question translations match the exact English title. New or edited titles appear immediately in English once published, and translated questions show the original when expanded. Tasks and session findings use the original text. Adding a translation later is optional.
