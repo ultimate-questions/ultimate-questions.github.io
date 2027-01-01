@@ -284,11 +284,12 @@ async function dictionary(language) {
     const url = 'https://raw.githubusercontent.com/ultimate-questions/ultimate-questions.github.io/map-translations/' + language + '.json';
     const machine = fetch(url, {
       credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(3000)
-    }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    }).then(r => r.ok ? r.json() : null).catch(() => null);
     lastTranslationCheck = Date.now();
     dictionaries.set(language, machine);
   }
   const [titles, drafts] = await Promise.all([questionsFile, dictionaries.get(language)]);
+  if (!drafts) dictionaries.delete(language);
   return {...drafts, ...titles[language]};
 }
 
@@ -371,7 +372,11 @@ async function refresh() {
       const version = request;
       dictionaries.delete(locale);
       const updated = await dictionary(locale);
-      if (!idle() || request !== version || Object.keys(updated).length <= Object.keys(words).length) return;
+      // A correction can replace an existing value or remove a rejected draft.
+      // Preserve the last good dictionary during a failed request.
+      if (!idle() || request !== version || !dictionaries.has(locale)) return;
+      if (Object.keys(updated).length === Object.keys(words).length &&
+          Object.keys(updated).every(key => updated[key] === words[key])) return;
       const scroll = window.scrollY;
       words = updated;
       render();
