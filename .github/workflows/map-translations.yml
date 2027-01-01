@@ -1,0 +1,78 @@
+name: Translate public research map
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/translate.py', '.github/workflows/map-translations.yml']
+
+permissions:
+  contents: read
+concurrency:
+  group: map-translations
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [fa, ar, zh-Hans, hi, es]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read previous translations if present
+        run: |
+          if git ls-remote --exit-code --heads origin map-translations; then
+            git fetch --depth=1 origin map-translations
+            git show FETCH_HEAD:${{ matrix.language }}.json > previous.json
+            cp previous.json ${{ matrix.language }}.json
+          else
+            test "$?" = 2
+          fi
+      - run: python -m pip install ctranslate2==4.6.0 sentencepiece==0.2.1 opencc-python-reimplemented==0.1.7
+      - run: python tools/translate.py ${{ matrix.language }} ${{ matrix.language }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dictionary-${{ matrix.language }}
+          path: ${{ matrix.language }}.json
+          retention-days: 1
+
+  publish:
+    needs: translate
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dictionary-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/languages
+      - name: Publish only the five JSON files on the cache branch
+        run: |
+          if git ls-remote --exit-code --heads origin map-translations; then
+            git fetch --depth=1 origin map-translations
+            git switch -c map-translations FETCH_HEAD
+          else
+            test "$?" = 2
+            git switch --orphan map-translations
+          fi
+          for lang in fa ar zh-Hans hi es; do
+            cp "$RUNNER_TEMP/languages/$lang.json" "$lang.json"
+            git add -- "$lang.json"
+          done
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh research map translations'
+          git push origin HEAD:refs/heads/map-translations
