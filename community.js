@@ -1,5 +1,3 @@
-// Read the public dashboard export. No GitHub credentials or private sources.
-const dashboard = 'https://ultimate-questions.surechaff32.chatgpt.site/';
 const issueForm = 'https://github.com/ultimate-questions/ultimate-questions.github.io/issues/new';
 
 // Keep the original English nodes as the fallback, including links and formatting.
@@ -144,7 +142,7 @@ function renderCredits(sessions) {
     for (const session of entries) {
       const row = element('li');
       const link = element('a');
-      link.href = dashboard + '#sessions/' + encodeURIComponent(session.id);
+      link.href = '/map/' + '#sessions/' + encodeURIComponent(session.id);
       const date = element('time', session.date + ' · ' + session.id.split('-').pop());
       date.dateTime = session.date;
       const finding = session.found || messages.record;
@@ -174,27 +172,6 @@ function displaySnapshot(snapshot) {
   latest = snapshot;
 }
 
-async function loadCommunity() {
-  // The signed export stays at the same URL when the repository moves.
-  const endpoints = [dashboard, '/research/'];
-  for (const url of endpoints) {
-    try {
-      const response = await fetch(url, {
-        credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!response.ok) continue;
-      // Read only the embedded data, never execute the fetched HTML.
-      const match = (await response.text()).match(/^const data = (\{.*\});$/m);
-      if (!match) continue;
-      displaySnapshot(JSON.parse(match[1]));
-      return;
-    } catch {
-      // Try the next source. Direct links remain usable if both fail.
-    }
-  }
-}
-
 document.addEventListener('click', async event => {
   const button = event.target.closest('.command button');
   if (!button) return;
@@ -219,4 +196,4 @@ if (typeof homepageTranslations !== 'undefined') {
   setLanguage(preferredLanguage());
   picker.parentElement.hidden = false;
 }
-loadCommunity();
+loadSnapshot().then(displaySnapshot).catch(() => { /* Keep the static links. */ });
