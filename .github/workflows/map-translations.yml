@@ -1,27 +1,33 @@
 name: Translate public research map
 on:
   schedule:
-    - cron: '23 */3 * * *'
+    # GitHub can delay or drop a scheduled event. Reconcile the full export
+    # each hour so a later run can catch up without replaying missed pushes.
+    - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      retry:
+        description: Retry previously rejected passages
+        type: boolean
+        default: false
   push:
     branches: [main]
-    paths: ['map/questions.json', 'translations.js', 'tools/translate.py', '.github/workflows/map-translations.yml']
+    paths: ['map/questions.json', 'translations.js', 'tools/*.py', '.github/workflows/map-translations.yml']
+  pull_request:
+    paths: ['map/questions.json', 'translations.js', 'tools/*.py', '.github/workflows/map-translations.yml']
 
 permissions:
   contents: read
 concurrency:
-  group: map-translations
+  group: map-translations-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  translate:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [fa, ar, zh-Hans, hi, es]
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      languages: ${{ steps.plan.outputs.languages }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,28 +35,92 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Read previous translations if present
+      - run: python -m unittest tools.test_translate
+      - name: Load previous dictionaries and progress
         run: |
+          mkdir previous
           if git ls-remote --exit-code --heads origin map-translations; then
             git fetch --depth=1 origin map-translations
-            git show FETCH_HEAD:${{ matrix.language }}.json > previous.json
-            cp previous.json ${{ matrix.language }}.json
+            git archive FETCH_HEAD -- '*.json' | tar -xC previous
           else
             test "$?" = 2
           fi
-      - run: python -m pip install ctranslate2==4.6.0 sentencepiece==0.2.1 opencc-python-reimplemented==0.1.7
-      - run: python tools/translate.py ${{ matrix.language }} ${{ matrix.language }}.json
+      - name: Check the published research once for all languages
+        id: plan
+        run: python -m tools.translate plan ${{ inputs.retry && '--retry' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.languages != '[]' && github.ref == 'refs/heads/main'
+        with:
+          name: translation-inputs
+          path: work/*.json
+          retention-days: 1
+
+  model-check:
+    # Pull requests can exercise the actual CPU runtime without publishing.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Farsi terminology and number preservation
+        run: |
+          python - <<'PYTHON'
+          import os
+          from pathlib import Path
+          from tools.model import translate
+
+          samples = ['This ledger records two hospital studies.',
+                     'The control group included 23 people (14.5%).',
+                     'This finding does not prove that consciousness survives death.']
+          drafts = dict(translate(samples, 'fa', Path(os.environ['RUNNER_TEMP']) / 'model'))
+          for source in samples:
+              print(source, drafts[source])
+              if not drafts[source]:
+                  raise SystemExit('Sample failed validation')
+          PYTHON
+
+  translate:
+    needs: plan
+    if: github.ref == 'refs/heads/main' && needs.plan.outputs.languages != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 165
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ${{ fromJSON(needs.plan.outputs.languages) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: translation-inputs
+          path: work
+      - if: matrix.language == 'zh-Hans'
+        run: python -m pip install opencc-python-reimplemented==0.1.7
+      - run: python -m tools.translate ${{ matrix.language }} --model "$RUNNER_TEMP/model"
       - uses: actions/upload-artifact@v4
         with:
           name: dictionary-${{ matrix.language }}
-          path: ${{ matrix.language }}.json
+          path: output/*.json
           retention-days: 1
 
   publish:
-    needs: translate
+    needs: [plan, translate]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && needs.plan.result == 'success'
+      && needs.plan.outputs.languages != '[]'
     permissions:
       contents: write
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -58,7 +128,7 @@ jobs:
           pattern: dictionary-*
           merge-multiple: true
           path: ${{ runner.temp }}/languages
-      - name: Publish only the five JSON files on the cache branch
+      - name: Publish completed languages and retain previous files for failed jobs
         run: |
           if git ls-remote --exit-code --heads origin map-translations; then
             git fetch --depth=1 origin map-translations
@@ -68,8 +138,11 @@ jobs:
             git switch --orphan map-translations
           fi
           for lang in fa ar zh-Hans hi es; do
-            cp "$RUNNER_TEMP/languages/$lang.json" "$lang.json"
-            git add -- "$lang.json"
+            test -f "$RUNNER_TEMP/languages/$lang.json" || continue
+            for file in "$lang.json" "$lang.state.json"; do
+              cp "$RUNNER_TEMP/languages/$file" "$file"
+              git add -- "$file"
+            done
           done
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
